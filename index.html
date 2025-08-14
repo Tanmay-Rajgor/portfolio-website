@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM via UMD builds -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- React Router DOM -->
+    <script crossorigin src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.development.js"></script>
+    <!-- Babel for JSX compilation in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Container for the React app -->
+    <div id="root"></div>
+    <script type="text/babel">
+      const {
+        BrowserRouter,
+        Routes,
+        Route,
+        Link,
+        useLocation,
+      } = ReactRouterDOM;
+
+      // Simple scroll to top on route change
+      function ScrollToTop() {
+        const { pathname } = useLocation();
+        React.useEffect(() => {
+          window.scrollTo(0, 0);
+        }, [pathname]);
+        return null;
+      }
+
+      // Layout with header and footer
+      function Layout({ children }) {
+        return (
+          <div className="flex flex-col min-h-screen">
+            {/* Navbar */}
+            <header className="bg-white shadow">
+              <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+                <h1 className="text-xl font-semibold">My Portfolio</h1>
+                <nav className="space-x-4">
+                  <Link
+                    to="/"
+                    className="text-gray-700 hover:text-blue-600 transition-colors"
+                  >
+                    Home
+                  </Link>
+                  <Link
+                    to="/about"
+                    className="text-gray-700 hover:text-blue-600 transition-colors"
+                  >
+                    About
+                  </Link>
+                </nav>
+              </div>
+            </header>
+
+            {/* Main content */}
+            <main className="flex-grow">
+              {children}
+            </main>
+
+            {/* Footer */}
+            <footer className="bg-white border-t mt-8">
+              <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
+                <p>&copy; {new Date().getFullYear()} Your Name. All rights reserved.</p>
+                <div className="space-x-4 mt-2 sm:mt-0">
+                  <a
+                    href="https://github.com/yourusername"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/yourprofile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="mailto:youremail@example.com"
+                    className="hover:underline"
+                  >
+                    Contact
+                  </a>
+                </div>
+              </div>
+            </footer>
+          </div>
+        );
+      }
+
+      // Home page component
+      function Home() {
+        // Example project data; update with your actual projects and links
+        const projects = [
+          {
+            title: "ETL Pipeline",
+            description: "Automated ETL pipeline using Python and BigQuery.",
+            link: "#",
+          },
+          {
+            title: "Spark Batch Processing",
+            description: "Processed large NYC taxi dataset with PySpark.",
+            link: "#",
+          },
+          {
+            title: "Streaming Data Pipeline",
+            description: "Real-time stock price processing using Kafka.",
+            link: "#",
+          },
+          {
+            title: "Airflow Automation",
+            description: "Scheduled data pipeline with Apache Airflow.",
+            link: "#",
+          },
+          {
+            title: "Data Warehouse & BI",
+            description:
+              "Designed star schema and built interactive dashboard.",
+            link: "#",
+          },
+        ];
+        return (
+          <div>
+            {/* Hero */}
+            <section className="bg-blue-100 py-20">
+              <div className="max-w-6xl mx-auto px-4 text-center">
+                <h2 className="text-4xl font-bold mb-4">Hello, I'm [Your Name]</h2>
+                <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+                  Data Engineering enthusiast with a passion for building reliable data
+                  pipelines and data products. Explore my projects below.
+                </p>
+              </div>
+            </section>
+
+            {/* Projects */}
+            <section className="py-16">
+              <div className="max-w-6xl mx-auto px-4">
+                <h3 className="text-3xl font-semibold mb-8">Projects</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {projects.map((project, index) => (
+                    <div
+                      key={index}
+                      className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
+                    >
+                      <h4 className="text-xl font-semibold mb-2">
+                        {project.title}
+                      </h4>
+                      <p className="text-gray-600 mb-4">{project.description}</p>
+                      {project.link !== "#" ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:underline"
+                        >
+                          View Project
+                        </a>
+                      ) : (
+                        <span className="text-gray-400">Coming soon</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+        );
+      }
+
+      // About page component
+      function About() {
+        return (
+          <div className="max-w-6xl mx-auto px-4 py-16">
+            <h3 className="text-3xl font-semibold mb-6">About Me</h3>
+            <p className="text-lg text-gray-700 mb-4">
+              I'm [Your Name], a data engineer based in Cleveland, Ohio. I enjoy
+              creating robust data pipelines, ensuring data quality, and crafting
+              meaningful insights from complex datasets.
+            </p>
+            <p className="text-lg text-gray-700 mb-4">
+              My technical experience spans across databases (SQL), data
+              modeling (OLTP & OLAP), ETL/ELT pipelines, cloud platforms (AWS,
+              GCP), batch and streaming processing (Spark, Kafka), and workflow
+              orchestration tools like Apache Airflow. I'm continuously
+              improving my skills and exploring new technologies in the data
+              engineering landscape.
+            </p>
+            <p className="text-lg text-gray-700">
+              When I'm not working on data projects, you can find me exploring
+              new cafes in Cleveland, reading science fiction, or hiking on
+              local trails.
+            </p>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <Layout>
+                    <Home />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/about"
+                element={
+                  <Layout>
+                    <About />
+                  </Layout>
+                }
+              />
+              {/* Catch-all route to handle unknown paths; redirect to home */}
+              <Route
+                path="*"
+                element={
+                  <Layout>
+                    <Home />
+                  </Layout>
+                }
+              />
+            </Routes>
+          </BrowserRouter>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+  </body>
+</html>
